@@ -10,8 +10,8 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROJ = ROOT / "Hovr.xcodeproj"
-MARKETING_VERSION = "1.0"
-BUILD = "1"
+MARKETING_VERSION = "1.0.1"
+BUILD = "2"
 # Same team as the user's other apps; the updater only accepts a release signed by this team.
 DEFAULT_TEAM = "WLWCRYCLRT"
 
@@ -108,6 +108,7 @@ app_frameworks = add(oid("phase", "app", "fw"), "PBXFrameworksBuildPhase", build
 
 COMMON = {
     "ALWAYS_SEARCH_USER_PATHS": "NO",
+    "ARCHS": "arm64",  # Apple Silicon only: the user has no Intel Macs
     "CLANG_ENABLE_MODULES": "YES",
     "CODE_SIGN_STYLE": "Automatic",
     "CURRENT_PROJECT_VERSION": BUILD,

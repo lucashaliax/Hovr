@@ -30,6 +30,7 @@ It is an original app inspired by what the user relied on in Obry (a paid, close
 
 ## Decisions
 
+- Apple Silicon only (`ARCHS = arm64` in `tools/gen_project.py`, 1.0.1): the user has no Intel Macs.
 - Carbon hotkey (no Accessibility permission). Pressing the shortcut again during a selection switches Image/Text.
 - The screen is captured before the overlay appears, so the selection shows a frozen image (menus and hovers stay as they were).
 - Cards are non-activating panels at `.floating` level: clicking one doesn't take focus from the app you work in, but it still gets keys (⌘C, typing in notes…). There is no main menu, so notes handle ⌘C/⌘V/⌘X/⌘A/⌘Z themselves.
@@ -51,4 +52,5 @@ It is an original app inspired by what the user relied on in Obry (a paid, close
 - Draft 3: standard card size, two-finger move that keeps the pointer on the card, throws, fixed pinch zoom, edge docking, card ⋯ menu, extract-text button, note cards with checklists, Recents gradient panel, Sound & haptics pane, Shortcuts pane like Obry's, Space/⇧/⌥ while selecting. Resources: idle 16 MB (with one card open; draft 1 was 13 MB with none), 0% CPU; selection open 18 MB, 0% CPU. Not included yet: scroll capture.
 - Draft 2: menu bar popover, redesigned Settings, gliding selection with glow and per-mode colours, card lift animation, "Hide cards during capture", automatic update check weekly and off by default. 15 MB, 0% idle CPU, 0 leaks; 0% CPU with the selection open and still. The user is testing.
 - **Released: Hovr 1.0** (2026-11-24). Public repo https://github.com/lucashaliax/Hovr with README (EN + pt-BR) and promo images; release `v1.0` with `Hovr.zip`. Installed in /Applications. Self-update tested for real: a 0.9 build in /Applications updated itself from the release to 1.0 (signature and team checked) and relaunched. Public download checked.
+- **Hovr 1.0.1** (2026-12-20): Apple Silicon only; no other change.
 - Next release: bump `MARKETING_VERSION` in `tools/gen_project.py`, `tools/build.sh --zip`, publish release `vX.Y` named "Hovr X.Y" with `build/release/Hovr.zip` (notes in Floatr/TrueView format). Promo images: `swiftc -O -swift-version 5 Promo/PromoRenderer.swift -o build/promo-render && build/promo-render`.
